@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T-Mobile Authentication | Edward Highfield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070A; --surface: #0E0E15; --card: #111119;
+      --border: rgba(255,255,255,0.07); --accent: #E8500A;
+      --accent-glow: rgba(232,80,10,0.12); --gold: #F0B429;
+      --text: #F0EDE8; --text-mid: #9A96A8; --text-muted: #5A5768;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Instrument Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: #2a2835; border-radius: 3px; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 22px 52px; transition: background 0.35s, border-bottom 0.35s; }
+    nav.scrolled { background: rgba(7,7,10,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-back { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--text-muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; display: flex; align-items: center; gap: 8px; }
+    .nav-back:hover { color: var(--accent); }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--accent); }
+
+    .cs-hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 52px 80px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .cs-hero-glow { position: absolute; top: -20%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 68%); pointer-events: none; }
+    .cs-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; opacity: 0; animation: fadeUp 0.5s ease 0.1s forwards; }
+    .cs-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+    .cs-title { font-family: 'Fraunces', serif; font-size: clamp(48px, 7vw, 110px); font-weight: 900; letter-spacing: -3px; line-height: 0.9; color: var(--text); margin-bottom: 40px; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
+    .cs-title em { color: var(--accent); font-style: italic; }
+    .cs-meta { display: flex; gap: 0; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+    .cs-meta-item { padding: 14px 32px 14px 0; margin-right: 32px; border-right: 1px solid var(--border); }
+    .cs-meta-item:last-child { border-right: none; }
+    .cs-meta-val { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 4px; letter-spacing: -0.5px; }
+    .cs-meta-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+    .cs-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.5s ease 0.15s forwards; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--border); }
+    .tag.hot { color: var(--accent); border-color: rgba(232,80,10,0.35); background: rgba(232,80,10,0.07); }
+
+    .cs-body { max-width: 1100px; margin: 0 auto; padding: 0 52px; }
+    .cs-section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .cs-section:last-child { border-bottom: none; }
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+    .cs-h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 900; letter-spacing: -1.5px; line-height: 1; color: var(--text); margin-bottom: 24px; }
+    .cs-body-text { font-size: 17px; color: var(--text-mid); line-height: 1.75; max-width: 680px; }
+    .cs-body-text p + p { margin-top: 18px; }
+    .cs-body-text strong { color: var(--text); font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+    .placeholder { background: var(--card); border: 1px dashed rgba(232,80,10,0.3); padding: 36px; }
+    .placeholder-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+    .placeholder-hint { font-size: 14px; color: var(--text-muted); line-height: 1.6; font-style: italic; }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .process-step { background: var(--card); padding: 32px 28px; position: relative; }
+    .process-step::before { content: attr(data-num); font-family: 'Fraunces', serif; font-size: 48px; font-weight: 900; color: rgba(232,80,10,0.12); position: absolute; top: 16px; right: 20px; line-height: 1; }
+    .step-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 12px; letter-spacing: -0.3px; }
+    .step-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+    .outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .outcome-block { background: var(--surface); padding: 36px 32px; border: 1px solid var(--border); }
+    .outcome-val { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 900; color: var(--gold); line-height: 1; letter-spacing: -2px; margin-bottom: 8px; }
+    .outcome-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+    .outcome-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+    .project-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .project-nav-item { background: var(--card); padding: 36px 40px; text-decoration: none; display: flex; flex-direction: column; transition: background 0.2s; }
+    .project-nav-item:hover { background: #161620; }
+    .project-nav-item.next { text-align: right; }
+    .nav-direction { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px; }
+    .nav-project-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; color: var(--text); letter-spacing: -0.5px; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 28px 52px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-brand { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--text-muted); }
+
+    /* IMAGE PLACEHOLDER */
+    .img-placeholder { width: 100%; aspect-ratio: 16/9; background: var(--card); border: 1px dashed rgba(232,80,10,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; position: relative; overflow: hidden; }
+    .img-placeholder::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(232,80,10,0.02) 20px, rgba(232,80,10,0.02) 40px); }
+    .img-placeholder-icon { width: 48px; height: 48px; border: 2px dashed rgba(232,80,10,0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--accent); opacity: 0.5; }
+    .img-placeholder-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.6; }
+    .img-placeholder-hint { font-family: 'Instrument Sans', sans-serif; font-size: 13px; color: var(--text-muted); font-style: italic; }
+    .img-section { padding: 60px 0 0; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; } .cs-hero { padding: 120px 24px 60px; } .cs-body { padding: 0 24px; }
+      .two-col { grid-template-columns: 1fr; } .process-grid { grid-template-columns: 1fr 1fr; }
+      .outcome-grid { grid-template-columns: 1fr; } .project-nav { grid-template-columns: 1fr; }
+      footer { padding: 24px; flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-back">&larr; All Work</a>
+  <a href="index.html" class="nav-logo">Edward Highfield<span>.</span></a>
+</nav>
+
+<div class="cs-hero">
+  <div class="cs-hero-glow"></div>
+  <div class="cs-eyebrow">04 / Senior Product Manager | T-Mobile</div>
+  <div class="cs-tags">
+    <span class="tag hot">Mobile</span>
+    <span class="tag hot">FinTech</span>
+    <span class="tag">Authentication</span>
+    <span class="tag hot">AI Initiative</span>
+    <span class="tag">Identity Management</span>
+    <span class="tag">Cybersecurity</span>
+  </div>
+  <h1 class="cs-title">Auth, Security<br>& <em>Identity</em></h1>
+  <div class="cs-meta">
+    <div class="cs-meta-item">
+      <div class="cs-meta-val">45&#8594;60%</div>
+      <div class="cs-meta-lbl">Bio-auth adoption</div>
+    </div>
+    <div class="cs-meta-item">
+      <div class="cs-meta-val">23M+</div>
+      <div class="cs-meta-lbl">Monthly active users</div>
+    </div>
+    <div class="cs-meta-item">
+      <div class="cs-meta-val">3</div>
+      <div class="cs-meta-lbl">Products owned</div>
+    </div>
+    <div class="cs-meta-item">
+      <div class="cs-meta-val">2021&ndash;2024</div>
+      <div class="cs-meta-lbl">Tenure</div>
+    </div>
+  </div>
+</div>
+
+<div class="cs-body">
+
+  <div class="cs-section reveal">
+    <div class="two-col">
+      <div>
+        <div class="section-label">Overview</div>
+        <h2 class="cs-h2">The problem.</h2>
+        <div class="cs-body-text">
+          <p>Authentication is the front door to every T-Mobile customer interaction. It has to be secure enough to protect millions of accounts and seamless enough that customers don't abandon it. Those two goals are in constant tension.</p>
+          <p>My job was to move both numbers in the right direction simultaneously — and to do it across three products at once: the flagship consumer app, the website, and T-Mobile MONEY.</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">My Role</div>
+        <h2 class="cs-h2">What I owned.</h2>
+        <div class="cs-body-text">
+          <p><strong>Senior PM for authentication and identity management</strong> across T-Mobile's consumer app, web, and T-Mobile MONEY. Worked cross-functionally with UX, identity management, and cybersecurity teams. Also led a formal AI initiative exploring how AI could improve authentication and account management flows.</p>
+          <div style="margin-top:24px;" class="placeholder">
+            <div class="placeholder-label">To fill in</div>
+            <div class="placeholder-hint">Team size, reporting structure, specific product scope boundaries, any other context on what you owned vs. what was adjacent.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="section-label">Process</div>
+    <h2 class="cs-h2">How I approached it.</h2>
+    <div class="process-grid" style="margin-top: 40px;">
+      <div class="process-step" data-num="1">
+        <div class="step-title">Discovery</div>
+        <div class="step-body">
+          <div class="placeholder">
+            <div class="placeholder-label">To fill in</div>
+            <div class="placeholder-hint">How did you understand the authentication problem space? What data, research, or customer feedback shaped your priorities?</div>
+          </div>
+        </div>
+      </div>
+      <div class="process-step" data-num="2">
+        <div class="step-title">Bio-Auth Program</div>
+        <div class="step-body">
+          <div class="placeholder">
+            <div class="placeholder-label">To fill in</div>
+            <div class="placeholder-hint">What was the specific approach to driving bio-auth adoption from 45% to 60%? What UX changes did you make? What did you test?</div>
+          </div>
+        </div>
+      </div>
+      <div class="process-step" data-num="3">
+        <div class="step-title">T-Mobile MONEY</div>
+        <div class="step-body">
+          <div class="placeholder">
+            <div class="placeholder-label">To fill in</div>
+            <div class="placeholder-hint">What was unique about the fintech authentication challenge? What integrations did you own? What changed in the onboarding flow?</div>
+          </div>
+        </div>
+      </div>
+      <div class="process-step" data-num="4">
+        <div class="step-title">AI Initiative</div>
+        <div class="step-body">
+          <div class="placeholder">
+            <div class="placeholder-label">To fill in</div>
+            <div class="placeholder-hint">Describe the formal AI initiative you led. What was the mandate? Who was involved? What did it explore and what came out of it?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="section-label">Key Decisions</div>
+    <h2 class="cs-h2">What I had to figure out.</h2>
+    <div class="two-col" style="margin-top: 32px;">
+      <div class="placeholder">
+        <div class="placeholder-label">Decision 1 — To fill in</div>
+        <div class="placeholder-hint">E.g. How did you balance security requirements from cybersecurity with ease-of-use requirements from UX? Where did you have to make hard calls?</div>
+      </div>
+      <div class="placeholder">
+        <div class="placeholder-label">Decision 2 — To fill in</div>
+        <div class="placeholder-hint">E.g. Prioritization across three products simultaneously. How did you decide what to focus on and when?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="section-label">Outcomes</div>
+    <h2 class="cs-h2">What it delivered.</h2>
+    <div class="outcome-grid" style="margin-top: 40px;">
+      <div class="outcome-block">
+        <div class="outcome-val">+15pts</div>
+        <div class="outcome-lbl">Bio-auth adoption</div>
+        <div class="outcome-desc">Drove biometric authentication usage from 45% to over 60% across the T-Mobile consumer app.</div>
+      </div>
+      <div class="outcome-block">
+        <div class="outcome-val">23M+</div>
+        <div class="outcome-lbl">Monthly active users</div>
+        <div class="outcome-desc">Authentication product serving the full T-Mobile consumer app user base — every session, every login.</div>
+      </div>
+      <div class="outcome-block">
+        <div class="outcome-val" style="font-size:32px;">
+          <div class="placeholder-label" style="font-size:10px;margin-bottom:4px;">To fill in</div>
+        </div>
+        <div class="outcome-lbl">Add a third metric</div>
+        <div class="outcome-desc placeholder-hint" style="font-style:italic;">Any other measurable outcome — onboarding improvement, support ticket reduction, security incident reduction, etc.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="section-label">Learnings</div>
+    <h2 class="cs-h2">What I took away.</h2>
+    <div class="cs-body-text">
+      <div class="placeholder">
+        <div class="placeholder-label">To fill in</div>
+        <div class="placeholder-hint">What did you learn about building security-focused consumer products? About working across cybersecurity and UX teams? About leading a formal AI initiative at a large carrier? This is your voice — make it count.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="project-nav">
+  <a href="brickwise.html" class="project-nav-item">
+    <div class="nav-direction">&larr; Previous project</div>
+    <div class="nav-project-title">BrickWise</div>
+  </a>
+  <a href="index.html" class="project-nav-item next">
+    <div class="nav-direction">Back to all work &rarr;</div>
+    <div class="nav-project-title">Edward Highfield</div>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-brand">Edward Highfield | Experienced Product Manager &amp; Operator</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

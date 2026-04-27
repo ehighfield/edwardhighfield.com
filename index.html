@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edward Highfield | Experienced Product Manager & Operator | Portfolio | Greater Seattle Area, WA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070A;
+      --surface: #0E0E15;
+      --card: #111119;
+      --card-hover: #161620;
+      --border: rgba(255,255,255,0.07);
+      --accent: #E8500A;
+      --accent-glow: rgba(232,80,10,0.13);
+      --gold: #F0B429;
+      --text: #F0EDE8;
+      --text-mid: #9A96A8;
+      --text-muted: #5A5768;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2a2835; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 52px;
+      transition: background 0.35s, border-bottom 0.35s;
+    }
+    nav.scrolled {
+      background: rgba(7,7,10,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif; font-size: 19px; font-weight: 800;
+      color: var(--text); text-decoration: none; letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+      color: var(--text-muted); text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 140px 52px 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow-a {
+      position: absolute; top: -15%; right: -8%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .hero-glow-b {
+      position: absolute; bottom: -5%; left: 15%;
+      width: 500px; height: 400px;
+      background: radial-gradient(ellipse, rgba(240,180,41,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4; pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 28px; display: flex; align-items: center; gap: 14px;
+      opacity: 0; animation: fadeUp 0.55s ease 0.1s forwards;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--accent); }
+
+    h1.hero-name {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(70px, 10vw, 148px);
+      font-weight: 900; line-height: 0.88; letter-spacing: -4px; color: var(--text);
+      margin-bottom: 36px;
+      opacity: 0; animation: fadeUp 0.65s ease 0.2s forwards;
+    }
+    h1.hero-name em { color: var(--accent); font-style: italic; }
+
+    .hero-sub {
+      font-size: 19px; font-weight: 400; color: var(--text-mid);
+      max-width: 580px; line-height: 1.55; margin-bottom: 56px;
+      opacity: 0; animation: fadeUp 0.65s ease 0.32s forwards;
+    }
+
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 56px;
+      opacity: 0; animation: fadeUp 0.65s ease 0.44s forwards;
+    }
+    .stat { padding: 16px 36px 16px 0; margin-right: 36px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; margin-right: 0; }
+    .stat-val {
+      font-family: 'Fraunces', serif; font-size: 38px; font-weight: 900;
+      color: var(--text); line-height: 1; margin-bottom: 5px; letter-spacing: -1px;
+    }
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .stat-context {
+      font-family: 'Instrument Sans', sans-serif; font-size: 12px;
+      color: var(--text-muted); opacity: 0.6; font-style: italic;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.65s ease 0.55s forwards;
+    }
+
+    /* ---- BUTTONS ---- */
+    .btn {
+      font-family: 'Instrument Sans', sans-serif; font-size: 14px; font-weight: 600;
+      padding: 14px 28px; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 8px; cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; border: none;
+    }
+    .btn-solid { background: var(--accent); color: #fff; letter-spacing: 0.01em; }
+    .btn-solid:hover { background: #cf4609; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+    /* ---- SECTIONS ---- */
+    section { padding: 100px 52px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(38px, 4.5vw, 68px);
+      font-weight: 900; letter-spacing: -2.5px; line-height: 0.95;
+      color: var(--text); margin-bottom: 64px;
+    }
+
+    /* ---- WORK ---- */
+    #work { background: var(--bg); }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+    .work-card {
+      background: var(--card); padding: 48px;
+      position: relative; overflow: hidden;
+      text-decoration: none; display: block; transition: background 0.25s;
+    }
+    .work-card:hover { background: var(--card-hover); }
+    .work-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    .work-card:hover::after { transform: scaleX(1); }
+
+    .work-card.span2 {
+      grid-column: span 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start;
+    }
+
+    .card-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 10px; border: 1px solid var(--border);
+    }
+    .tag.hot { color: var(--accent); border-color: rgba(232,80,10,0.35); background: rgba(232,80,10,0.07); }
+
+    .card-num { font-family: 'Fraunces', serif; font-size: 12px; font-style: italic; color: var(--text-muted); margin-bottom: 8px; }
+    .card-title {
+      font-family: 'Fraunces', serif; font-size: 28px; font-weight: 900;
+      letter-spacing: -0.8px; line-height: 1.1; color: var(--text); margin-bottom: 16px;
+    }
+    .span2 .card-title { font-size: 44px; letter-spacing: -1.5px; line-height: 1.05; }
+    .card-desc { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; margin-bottom: 32px; }
+
+    .card-metrics { display: flex; gap: 28px; flex-wrap: wrap; }
+    .metric-val {
+      font-family: 'Fraunces', serif; font-size: 28px; font-weight: 900;
+      color: var(--gold); line-height: 1; margin-bottom: 4px; letter-spacing: -0.5px;
+    }
+    .metric-lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* ---- ABOUT ---- */
+    #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .about-bio { font-size: 17px; color: var(--text-mid); line-height: 1.75; }
+    .about-bio strong { color: var(--text); font-weight: 600; }
+    .about-bio p + p { margin-top: 20px; }
+
+    .timeline { display: flex; flex-direction: column; }
+    .tl-item {
+      display: grid; grid-template-columns: 118px 1fr; gap: 20px;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+    }
+    .tl-item:first-child { padding-top: 0; }
+    .tl-year { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--accent); font-weight: 500; padding-top: 2px; line-height: 1.5; }
+    .tl-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .tl-sub { font-size: 13px; color: var(--text-muted); }
+
+    /* ---- SKILLS ---- */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .skill-block { background: var(--card); padding: 32px 28px; }
+    .skill-block-title {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .skill-list li { font-size: 13.5px; color: var(--text-mid); display: flex; align-items: center; gap: 10px; }
+    .skill-list li::before { content: ''; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+    /* ---- CTA ---- */
+    #contact { background: var(--bg); text-align: center; position: relative; overflow: hidden; padding: 130px 52px; }
+    #contact::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 900px; height: 500px;
+      background: radial-gradient(ellipse, rgba(232,80,10,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 24px; }
+    .cta-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(48px, 6vw, 96px);
+      font-weight: 900; letter-spacing: -4px; line-height: 0.92;
+      color: var(--text); margin-bottom: 28px;
+    }
+    .cta-title em { color: var(--accent); font-style: italic; }
+    .cta-sub { font-size: 17px; color: var(--text-muted); max-width: 420px; margin: 0 auto 52px; line-height: 1.6; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 28px 52px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-brand { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      color: var(--text-muted); text-decoration: none;
+      letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ---- REVEAL ---- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { gap: 24px; }
+      section { padding: 72px 24px; }
+      .hero { padding: 120px 24px 80px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card.span2 { grid-column: span 1; grid-template-columns: 1fr; gap: 28px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .stat { padding: 12px 24px 12px 0; margin-right: 24px; }
+    }
+    @media (max-width: 580px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      h1.hero-name { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Edward Highfield | Greater Seattle Area, WA<span></span></a>
+  <ul class="nav-links">
+    <li><a href="Resume-Edward-Highfield_2026-PdM.pdf">Resume</a></li>
+    <li><a href="mailto:hello@edwardhighfield.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow-a"></div>
+  <div class="hero-glow-b"></div>
+  <div class="hero-eyebrow">Experienced Product Manager &nbsp;&bull;&nbsp; Issaquah, WA</div>
+  <h1 class="hero-name">14+ years<br>building <em>products</em><br>that scale.</h1>
+  <p class="hero-sub">Product & Marketing Leader | Founder & Operator<br><span style="font-size:16px;font-weight:400;font-style:normal;letter-spacing:0;">From consumer apps and fintech at T-Mobile to running a top-performing retail franchise. I ship strategy, systems, and software that move real numbers.</span></p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-val">14+</div>
+      <div class="stat-label">Years in product</div>
+      <div class="stat-context">Dozens of products launched</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">23M+</div>
+      <div class="stat-label">Monthly active users</div>
+      <div class="stat-context">T-Mobile app authentication</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">600%</div>
+      <div class="stat-label">Engagement lift</div>
+      <div class="stat-context">Classmates.com feature rebuild</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">$630K</div>
+      <div class="stat-label">Year-one revenue</div>
+      <div class="stat-context">Bricks & Minifigs Issaquah</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="eyebrow">Selected Work</div>
+  <div class="section-title">What I've built.</div>
+
+  <div class="work-grid">
+
+    <!-- 01 FEATURED: Velocity Engine -->
+    <div class="work-card span2 reveal">
+      <div>
+        <div class="card-tags">
+          <span class="tag hot">AI</span>
+          <span class="tag hot">Automation</span>
+          <span class="tag">E-Commerce</span>
+          <span class="tag">Workflow Improvement</span>
+          <span class="tag">Shopify Plus</span>
+        </div>
+        <div class="card-num">01 / Technical PM + Solutions Architect</div>
+        <div class="card-title">Listing Velocity Engine</div>
+        <p class="card-desc">Manual data entry was the bottleneck as each product required looking up pricing, sourcing metadata, and building a listing by hand, taking 15-20 minutes per item. I designed and built an AI-powered enrichment system that connects to third-party pricing and catalog APIs, automatically pulls the data, and pushes fully enriched listings to Shopify Plus, as drafts, without human intervention. What took 20 minutes now takes 3. Followed the build with a full security audit, identifying and remediating vulnerabilities across multiple vectors.</p>
+      </div>
+      <div>
+        <div class="card-metrics">
+          <div>
+            <div class="metric-val">20&#8594;3</div>
+            <div class="metric-lbl">Min to list a product</div>
+          </div>
+          <div>
+            <div class="metric-val">100%</div>
+            <div class="metric-lbl">Automated listings</div>
+          </div>
+          <div>
+            <div class="metric-val">Live</div>
+            <div class="metric-lbl">Production deployment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 BrickWise -->
+    <div class="work-card reveal">
+      <div class="card-tags">
+        <span class="tag hot">AI</span>
+        <span class="tag hot">Mobile App</span>
+        <span class="tag">AI Vision</span>
+        <span class="tag">Workflow Improvement</span>
+        <span class="tag">Alpha</span>
+      </div>
+      <div class="card-num">02 / Product Design + Prototype</div>
+      <div class="card-title">Product Scanner (Name)</div>
+      <p class="card-desc">Specialty resale stores lose money and a lot of time on bulk trade-ins because evaluating hundreds of items by hand is slow and inconsistent. This product is an AI-powered valuation app that uses computer vision to identify items and pulls real-time pricing data to generate instant valuations. Built as a working React/Vite/Express prototype with Supabase caching and live pricing API integration, scoped, designed, and prototyped from scratch.</p>
+      <div class="card-metrics">
+        <div>
+          <div class="metric-val">AI</div>
+          <div class="metric-lbl">Vision identification</div>
+        </div>
+        <div>
+          <div class="metric-val">Alpha</div>
+          <div class="metric-lbl">Active development</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 RetailIQ -->
+    <div class="work-card reveal">
+      <div class="card-tags">
+        <span class="tag hot">AI</span>
+        <span class="tag hot">Natural Language</span>
+        <span class="tag">Analytics</span>
+        <span class="tag">Retail</span>
+      </div>
+      <div class="card-num">03 / Product Design + Prototype</div>
+      <div class="card-title">RetailIQ</div>
+      <p class="card-desc">Independent specialty retailers can't afford a data analyst, but they still need deep sales amd insights to make smart buying decisions. RetailIQ is a natural language analytics copilot. Shop owners type a plain-English question and get an insight, a chart, and supporting reasoning. No dashboards, no training. Built as a working React prototype with Recharts visualizations, validated in toy retail, and designed to generalize across any specialty retail vertical.</p>
+      <div class="card-metrics">
+        <div>
+          <div class="metric-val">NL</div>
+          <div class="metric-lbl">Plain-English queries</div>
+        </div>
+        <div>
+          <div class="metric-val">POC</div>
+          <div class="metric-lbl">Proof of concept</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 T-Mobile -->
+    <div class="work-card reveal">
+      <div class="card-tags">
+        <span class="tag hot">Mobile</span>
+        <span class="tag hot">Authentication</span>
+        <span class="tag">Fintech</span>
+        <span class="tag hot">AI Initiatives</span>
+      </div>
+      <div class="card-num">04 / Senior Product Manager | T-Mobile</div>
+      <div class="card-title">Authentication, Security & Identity | T-Mobile</div>
+      <p class="card-desc">Owned authentication and identity management product across T-Mobile's flagship consumer app, website, and T-Mobile MONEY. Increased bio-authentication adoption from 45% to over 60% through a sustained program of data-driven UX research, feedback analysis, and iterative design. Led a formal cross-functional AI initiative exploring how AI could strengthen authentication flows and account management across the product suite, work that directly informed T-Mobile's broader AI strategy.</p>
+      <div class="card-metrics">
+        <div>
+          <div class="metric-val">45&#8594;60%</div>
+          <div class="metric-lbl">Bio-auth adoption</div>
+        </div>
+        <div>
+          <div class="metric-val">23M+</div>
+          <div class="metric-lbl">Monthly active users</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 Bricks & Minifigs -->
+    <div class="work-card reveal">
+      <div class="card-tags">
+        <span class="tag hot">Operator</span>
+        <span class="tag">Retail</span>
+        <span class="tag">Multi-Channel</span>
+        <span class="tag">Growth</span>
+      </div>
+      <div class="card-num">05 / Founder & Operator</div>
+      <div class="card-title">Bricks & Minifigs Issaquah</div>
+      <p class="card-desc">Opened and scaled the often top Bricks & Minifigs franchise in Washington State, reaching $630K in year-one revenue. Directed a $10K/month marketing budget, grew social following to 7K+, and launched Whatnot live selling to $8K/month immediately post-launch. Full P&L ownership, team of 7-8, consistently top-ranked on West Coast franchise KPIs.</p>
+      <div class="card-metrics">
+        <div>
+          <div class="metric-val">$630K</div>
+          <div class="metric-lbl">Year-one revenue</div>
+        </div>
+        <div>
+          <div class="metric-val">$10K+/mo</div>
+          <div class="metric-lbl">Whatnot monthly sales</div>
+        </div>
+        <div>
+          <div class="metric-val">A Top Performing Store</div>
+          <div class="metric-lbl">In Washington State</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 WordFly -->
+    <div class="work-card reveal">
+      <div class="card-tags">
+        <span class="tag hot">Leadership</span>
+        <span class="tag">B2B SaaS</span>
+        <span class="tag">Email Marketing</span>
+        <span class="tag">Enterprise</span>
+      </div>
+      <div class="card-num">06 / Head of Product | POP / WordFly</div>
+      <div class="card-title">WordFly</div>
+      <p class="card-desc">Stepped in as Head of Product to lead strategy and execution for an email marketing platform serving 600+ clients — many in the live events and arts space. Built a multi-year product strategy, set direction across all teams, and managed a cross-functional team of 12. When Broadway announced a 10-month closure at the height of the pandemic, the client base went dark overnight. The role ended there, but the work was real: keeping a team focused and a product moving through the most disruptive period in the industry's history.</p>
+      <div class="card-metrics">
+        <div>
+          <div class="metric-val">600+</div>
+          <div class="metric-lbl">Clients supported</div>
+        </div>
+        <div>
+          <div class="metric-val">12</div>
+          <div class="metric-lbl">Team members led</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 Classmates -->
+    <div class="work-card reveal">
+      <div class="card-tags">
+        <span class="tag hot">Consumer</span>
+        <span class="tag">Growth</span>
+        <span class="tag">Gaming</span>
+        <span class="tag">A/B Testing</span>
+      </div>
+      <div class="card-num">07 / Senior Product Manager | PeopleConnect</div>
+      <div class="card-title">Classmates.com</div>
+      <p class="card-desc">Led end-to-end redesign of the digital yearbook experience, increasing traffic and sales by 20%. Rebuilt the High School Reunions feature from research through launch, delivering a 600% engagement increase. Also designed and launched a free-to-play Bingo game, driving incremental ad revenue and monetizable user interactions. Managed as many as 7 products simultaneously across experimental design, testing, and development stages.</p>
+      <div class="card-metrics">
+        <div>
+          <div class="metric-val">600%</div>
+          <div class="metric-lbl">Engagement lift</div>
+        </div>
+        <div>
+          <div class="metric-val">+20%</div>
+          <div class="metric-lbl">Yearbook traffic &amp; sales</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="eyebrow">About</div>
+  <div class="section-title">The full picture.</div>
+  <div class="about-grid reveal">
+    <div class="about-bio">
+      <p><strong>14+ years building product at the intersection of consumer experience, technical execution, and growth.</strong> That spans mobile apps, fintech, e-commerce, gaming, B2B SaaS, and now running a retail operation with real P&L accountability.</p>
+      <p>At T-Mobile, I owned authentication product for the flagship consumer app and led fintech integrations for T-Mobile MONEY, working across UX, identity management, and cybersecurity teams. Before that, I spent five years at PeopleConnect managing as many as 7 products at once and driving a 600% engagement lift on a key feature rebuild.</p>
+      <p>In 2023, I made a deliberate transition to operate. I opened Bricks & Minifigs Issaquah, a top franchise store in Washington State, and have been running it as Founder & Operator ever since ever since — owning the roadmap, the channels, and the P&L. The operational problems I found there are what led me to build the Velocity Engine, BrickWise, and RetailIQ.</p>
+      <p>I'm based in Issaquah, WA, 30 minutes east of Seattle. Open to Senior and Principal PM roles and fractional consulting engagements.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">Oct 2023&ndash;Now</div>
+        <div>
+          <div class="tl-title">Founder & Operator, Bricks & Minifigs Issaquah</div>
+          <div class="tl-sub">P&L ownership &middot; multi-channel growth &middot; AI automation</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Apr 2021&ndash;Jul 2024</div>
+        <div>
+          <div class="tl-title">Senior PM, T-Mobile</div>
+          <div class="tl-sub">Consumer app authentication &middot; T-Mobile MONEY</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Mar&ndash;Oct 2020</div>
+        <div>
+          <div class="tl-title">Head of Product, POP / WordFly</div>
+          <div class="tl-sub">Multi-year strategy &middot; team of 12 &middot; 600+ clients</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Aug 2014&ndash;Jun 2019</div>
+        <div>
+          <div class="tl-title">Senior PM, PeopleConnect</div>
+          <div class="tl-sub">Classmates.com &middot; Intelius</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Aug 2010&ndash;Aug 2014</div>
+        <div>
+          <div class="tl-title">Director of Product, TheaterMania</div>
+          <div class="tl-sub">80%+ traffic growth &middot; 300K-user game &middot; OvationTix B2B</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="eyebrow">Expertise</div>
+  <div class="section-title">What I bring.</div>
+  <div class="skills-grid reveal">
+    <div class="skill-block">
+      <div class="skill-block-title">Product Strategy</div>
+      <ul class="skill-list">
+        <li>Roadmap Development</li>
+        <li>Discovery &amp; Research</li>
+        <li>OKR Frameworks</li>
+        <li>Competitive Analysis</li>
+        <li>Go-to-Market Strategy</li>
+      </ul>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Technical</div>
+      <ul class="skill-list">
+        <li>AI / LLM Applications &amp; Automation</li>
+        <li>API Integration</li>
+        <li>Shopify Plus</li>
+        <li>Figma / UX Design</li>
+        <li>Security Auditing</li>
+      </ul>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Growth &amp; Marketing</div>
+      <ul class="skill-list">
+        <li>Multi-Channel Strategy</li>
+        <li>E-Commerce Operations</li>
+        <li>Email &amp; Direct Mail</li>
+        <li>Social Content Strategy</li>
+        <li>Live Commerce (Whatnot)</li>
+      </ul>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Leadership</div>
+      <ul class="skill-list">
+        <li>Director-Level Experience</li>
+        <li>Cross-Functional Teams</li>
+        <li>Stakeholder Management</li>
+        <li>P&amp;L Ownership</li>
+        <li>Fractional PdM Consulting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="cta-eyebrow">Get in touch</div>
+  <div class="cta-title reveal">Let's build<br><em>something.</em></div>
+  <p class="cta-sub">Open to Senior and Principal PM roles and fractional consulting engagements. Based in Issaquah, WA.</p>
+  <div class="cta-btns reveal">
+    <a href="mailto:hello@edwardhighfield.com" class="btn btn-solid">hello@edwardhighfield.com &rarr;</a>
+    <a href="https://linkedin.com/in/edwardhighfield" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    <a href="Resume-Edward-Highfield_2026-PdM.pdf" class="btn btn-ghost">Resume &darr;</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Edward Highfield | Experienced Product Manager & Operator</div>
+  <ul class="footer-links">
+    <li><a href="mailto:hello@edwardhighfield.com">hello@edwardhighfield.com</a></li>
+    <li><a href="https://linkedin.com/in/edwardhighfield" target="_blank">LinkedIn</a></li>
+  </ul>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
